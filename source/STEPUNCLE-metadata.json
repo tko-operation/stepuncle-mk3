@@ -1,0 +1,8 @@
+{
+  "name": "STEPUNCLE — Atmo Edition v4.2",
+  "description": "An advanced speculative audio engine and orbital synthesizer with dual-tesseract binary modulation.",
+  "requestFramePermissions": [
+    "midi"
+  ],
+  "majorCapabilities": []
+}

@@ -1,0 +1,151 @@
+<!doctype html><html><head><meta charset="utf-8"><title>STEPUNCLE — Atmo Edition v4.2 — Manual</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+body { font-family: Helvetica, Arial, sans-serif; color:#111; font-size:10.5pt; line-height:1.45; }
+h1 { font-size:26pt; margin:0 0 4px; letter-spacing:-1px; }
+h2 { font-size:13pt; margin:22px 0 8px; border-bottom:1.5px solid #111; padding-bottom:3px; }
+h3 { font-size:11pt; margin:14px 0 4px; }
+.sub { font-size:9pt; letter-spacing:2px; text-transform:uppercase; color:#444; }
+table { width:100%; border-collapse:collapse; margin:6px 0 10px; }
+td, th { border-bottom:1px solid #ddd; padding:3px 4px; vertical-align:top; font-size:9pt; }
+td:first-child { width:38%; color:#333; }
+code { font-family: Menlo, monospace; font-size:9pt; background:#f2f2f2; padding:0 3px; }
+ul, ol { margin:4px 0 10px 18px; padding:0; }
+li { margin:2px 0; }
+.shot { width:100%; border:1px solid #ccc; margin:6px 0; }
+.pagebreak { page-break-before: always; }
+.note { background:#f6f6f6; border-left:3px solid #111; padding:6px 8px; font-size:9pt; }
+</style></head><body>
+<h1>STEPUNCLE</h1>
+<div class="sub">Atmo Edition v4.2 · Orbital Suite · MK_III Series</div>
+<div class="sub">System Manual · revision 2026-11-23 · build 4.2.0 · engine STEPUNCLE_CORE_V4</div>
+
+<h2>0. What this build is</h2>
+<p>STEPUNCLE — Atmo Edition v4.2 is the browser member of the STEPUNCLE series (MK_III hardware and the STEPBROTHER / STACK&rsquo;EM DSP line). It runs the STEPUNCLE_CORE_V4 Web Audio engine: a 13-node signal chain, a 16-step orbital sequencer, a 16-slot modulation patch bay, a sample-accurate morph core and a spectral AI kernel.</p>
+<table>
+<tr><td>Product</td><td>STEPUNCLE — Atmo Edition v4.2</td></tr>
+<tr><td>Series</td><td>STEPUNCLE MK_III · MAINFRAME-linked</td></tr>
+<tr><td>Version</td><td>4.2.0 (package <code>stepuncle-atmo-edition</code>)</td></tr>
+<tr><td>Engine</td><td>STEPUNCLE_CORE_V4 · Web Audio API</td></tr>
+<tr><td>Live</td><td>stepuncle.vercel.app · showrail-stepuncle.vercel.app · showrail-orbital-suite.vercel.app</td></tr>
+<tr><td>Source</td><td>~/Apps/_sandbox/STEPUNCLE</td></tr>
+</table>
+<img class="shot" src="screens/stepuncle-01-rack-1440.jpg" />
+
+<h2>1. Signal path — 13 nodes, fixed order</h2>
+<ol>
+<li><b>SAMPLER</b> — read-buffer source, looped, pitch 0.25–4×.</li>
+<li><b>BITCRUSH</b> — WaveShaper quantiser, 1–16 bits.</li>
+<li><b>DYSTOPIA</b> — warp drive curve, 1–5.</li>
+<li><b>GRAVITY</b> — black-hole low-pass, pull 0–1, resonance follows pull.</li>
+<li><b>ALCHEMY</b> — 8-comb planetary bank (55–660 Hz), mix 0–1.</li>
+<li><b>SHIFT</b> — spectral shift delay.</li>
+<li><b>FILTER</b> — orbital band filter.</li>
+<li><b>PHASER</b> — 8-pole all-pass tesseract phaser.</li>
+<li><b>TESS_FOLD</b> — 6-pole 4D fold (X/Y/Z/W, fold 0–1).</li>
+<li><b>M/S_MATRIX</b> — mid/side encoder, width 0–2.</li>
+<li><b>SPACE_ECHO</b> — 3-band multi-tap delay with per-band feedback.</li>
+<li><b>SPATIAL</b> — orbital panner, equalpower model.</li>
+<li><b>REVERB</b> — wash delay into the master limiter.</li>
+</ol>
+<p class="note">Output path: GAIN → LIMITER (−1 dB threshold, ratio 20) → ANALYSER (1024 pt) → OUT. A parallel recorder tap feeds MediaRecorder.</p>
+
+<h2>2. Views and layer tabs</h2>
+<table>
+<tr><th>View</th><th>Contents</th></tr>
+<tr><td>RACK</td><td>Master rack: sequencer, global modulation hub, all DSP units, signal memory banks, I/O config</td></tr>
+<tr><td>STACK&rsquo;EM</td><td>Terminal view with five layer tabs</td></tr>
+<tr><td>SIGNAL_LAYER</td><td>Full 13-node flow map; node status and latency on hover</td></tr>
+<tr><td>MOD_LAYER</td><td>Neural patch bay — 16 slots, each with source, target, amount and on/off</td></tr>
+<tr><td>MORPH_LAYER</td><td>Snapshot A/B store and crossfade 0–1 with XY head</td></tr>
+<tr><td>AI_LAYER</td><td>Neural kernel: sensitivity, live hints, stability meter, restart</td></tr>
+<tr><td>ENGINE_LAYER</td><td>Measured engine diagnostics and 1 s offline render self-test</td></tr>
+</table>
+
+<h2>3. Controls — every option and range</h2>
+<table>
+<tr><td>Master_Rate (planetary.speed)</td><td>0.1–5 · sequencer clock multiplier</td></tr>
+<tr><td>Planetary mass</td><td>0.1–5 · orbital weight of the tesseract core</td></tr>
+<tr><td>Tesseract X / Y / Z / W</td><td>−1…1 each · 4D fold coordinates</td></tr>
+<tr><td>Fold</td><td>0–1 · all-pass fold depth</td></tr>
+<tr><td>Gravity pull</td><td>0–1 · low-pass closing and resonance</td></tr>
+<tr><td>DSP warp</td><td>1–5 · drive into the dystopia curve</td></tr>
+<tr><td>DSP bits</td><td>1–16 · quantiser resolution</td></tr>
+<tr><td>Stereo width</td><td>0–2 · mid/side spread</td></tr>
+<tr><td>Stereo drift</td><td>0–1 · slow orbital modulation</td></tr>
+<tr><td>Sampler pos / size</td><td>0–1 / 0–1 · read head and grain window</td></tr>
+<tr><td>Sampler density / pitch</td><td>1–64 grains / 0.25–4×</td></tr>
+<tr><td>Spectral feedback / shift</td><td>0–0.95 / −1…1</td></tr>
+<tr><td>Spectral resonance / wash</td><td>0–1 / 0–1</td></tr>
+<tr><td>Alchemy mix</td><td>0–1 · comb-bank balance</td></tr>
+<tr><td>Gate_Lag</td><td>0.001–0.5 s · step gate release</td></tr>
+<tr><td>Sequencer steps</td><td>16 toggles · pattern memory</td></tr>
+<tr><td>Mod slot amount</td><td>−1…1 per slot · 16 slots</td></tr>
+<tr><td>Morph X</td><td>0–1 · Alpha → Beta interpolation</td></tr>
+<tr><td>Neural sensitivity</td><td>0–1 · coarse input → fine refinement</td></tr>
+<tr><td>I/O master / buffer / rate</td><td>0–1 · 256/512/1024/2048 · 44.1/48/96 kHz display</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+<h2>4. Modulation, morph and AI kernel</h2>
+<h3>Patch bay (16 slots)</h3>
+<p>Sources: LFO_1, LFO_2, ENV_AMP, ENV_MOD, CHAOS, RAND_STEP, PLANETARY, VELOCITY. Targets: dsp.warp, dsp.bits, stereo.width, spectral.feedback, spectral.shift, sampler.pitch, tesseract.fold, alchemy.mix. Slots 1–4 start enabled; all 16 are editable and persist with the preset.</p>
+<h3>Morph</h3>
+<p>Store_Alpha and Store_Beta capture the full parameter tree. The crossfade interpolates numeric leaves; non-numeric values fall back to Beta. Enable Morph Interp to make the interpolated tree the active engine state.</p>
+<h3>AI kernel</h3>
+<p>The kernel analyses the current spectrum twice per second and emits hints (SIGNAL_VOID, SPECTRAL_OVERLOAD, HARMONIC_SYNC) plus one process tag. Restart AI Kernel re-reads the analyser immediately and resets the hint list.</p>
+
+<h2>5. Engine check (ENGINE_LAYER)</h2>
+<p>Diagnostics are read from the live AudioContext every second: state, sample rate, base and output latency, master gain, graph node list, analyser FFT size, read-buffer length, signal peak and RMS.</p>
+<p><b>RUN_SELF_TEST</b> renders 1 s of a 220 Hz test signal at 44.1 kHz stereo through the same WaveShaper, limiter and gain primitives as the live graph, then checks:</p>
+<ul>
+<li>offline_context_api — OfflineAudioContext available</li>
+<li>render_length — 44100 frames returned</li>
+<li>non_silent_output — peak &gt; 0.01</li>
+<li>not_clipping — peak ≤ 1.0</li>
+<li>stereo_channels — 2 channels</li>
+<li>wave_shaper_curve — curve has points</li>
+</ul>
+<p class="note">Measured 2026-11-23: self-test PASS 6/6 (peak 0.4633, no clipping, 2 channels, 44100 frames, 22 ms). Live graph while playing: context RUNNING, 48000 Hz, 16 nodes, peak 0.953, RMS 0.476, read buffer 0.20 s, no page errors.</p>
+<img class="shot" src="screens/stepuncle-07-engine-selftest-1440.jpg" />
+
+<h2>6. MIDI, export and recording</h2>
+<table>
+<tr><td>CC 01 / CC 02</td><td>Planetary speed / mass</td></tr>
+<tr><td>CC 74 / CC 71</td><td>DSP warp / stereo width</td></tr>
+<tr><td>CC 10 / CC 91</td><td>Drift / alchemy mix</td></tr>
+<tr><td>Note 60 (C3)</td><td>Toggle play</td></tr>
+<tr><td>Note 62 (D3)</td><td>Randomise tesseract</td></tr>
+<tr><td>Note 64 (E3)</td><td>Randomise sampler position</td></tr>
+</table>
+<p><b>GENERATE_WAVE</b> — offline render, 16-bit PCM WAV, 4.8 s, 44.1 kHz stereo, real RIFF/WAVE header written in memory. Requires a loaded read-buffer.</p>
+<p><b>REC</b> — live capture as WebM through MediaRecorder from the recorder tap; press again to download <code>STEPUNCLE_REC_&lt;timestamp&gt;.webm</code>.</p>
+<p><b>Presets</b> — SAVE writes name, category and the full parameter tree to localStorage via PresetService; factory presets ship with the build; Import/Export moves user presets as JSON.</p>
+
+<h2>7. Requirements and shortcuts</h2>
+<table>
+<tr><td>Browser</td><td>Chrome / Edge / Safari with Web Audio API</td></tr>
+<tr><td>Engine</td><td>Web Audio API + OfflineAudioContext</td></tr>
+<tr><td>Visuals</td><td>Canvas 2D + CSS, no WebGL required</td></tr>
+<tr><td>Storage</td><td>localStorage (presets, beta seat id)</td></tr>
+<tr><td>Esc</td><td>Close SYS_LOG / I/O_CONFIG / PROJECT_DOC</td></tr>
+<tr><td>First gesture</td><td>Required before AudioContext resumes</td></tr>
+</table>
+
+<h2>8. Beta, licence and series</h2>
+<p>Beta access is capped at 100 seats. Codes of the form <code>BETA-XXX</code> upgrade the local seat to PRO. The web build is the reference implementation for the series: STEPUNCLE MK_III hardware, MAINFRAME integration and the native AU/VST3 package share the same engine parameters and preset library.</p>
+<p>Product card, screenshots and series plan: <code>_ORG/tuotekortit/stepuncle-atmo-edition.md</code> · family plan: <code>_ORG/KEHITYS/TUOTEPERHE-SUUNNITELMA-2026-11-22.md</code></p>
+<p class="sub">STEPUNCLE // Atmo Edition v4.2 // Orbital Suite // Signal_stable</p>
+<h2>9. View archive — all nine production views</h2>
+<p>Every screen of this build, captured 2026-11-23 at 1440×900 (2×). Full-resolution PNGs ship in <code>public/screens/</code>; the ARCHIVE view in the instrument opens the same files.</p>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-01-rack-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">01 · RACK — stepuncle-01-rack-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-02-signal-layer-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">02 · SIGNAL_LAYER — stepuncle-02-signal-layer-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-03-mod-layer-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">03 · MOD_LAYER — stepuncle-03-mod-layer-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-04-morph-layer-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">04 · MORPH_LAYER — stepuncle-04-morph-layer-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-05-ai-layer-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">05 · AI_LAYER — stepuncle-05-ai-layer-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-06-engine-layer-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">06 · ENGINE_LAYER — stepuncle-06-engine-layer-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-07-engine-selftest-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">07 · ENGINE_SELFTEST — stepuncle-07-engine-selftest-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-08-engine-live-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">08 · ENGINE_LIVE — stepuncle-08-engine-live-1440.png</figcaption></figure>
+<figure style="margin:8px 0"><img class="shot" src="screens/stepuncle-09-manual-1440.jpg" /><figcaption style="font-size:8.5pt;color:#444">09 · SYSTEM_MANUAL — stepuncle-09-manual-1440.png</figcaption></figure>
+<p class="sub">STEPUNCLE // Atmo Edition v4.2 // Orbital Suite // Signal_stable</p>
+</body></html>
